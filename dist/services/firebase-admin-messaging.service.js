@@ -104,8 +104,8 @@ let FirebaseMessagingService = class FirebaseMessagingService {
         return this.messaging.unsubscribeFromTopic(registrationTokens, topic);
     }
 };
-FirebaseMessagingService = __decorate([
-    common_1.Injectable(),
+exports.FirebaseMessagingService = FirebaseMessagingService;
+exports.FirebaseMessagingService = FirebaseMessagingService = __decorate([
+    (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [Object])
 ], FirebaseMessagingService);
-exports.FirebaseMessagingService = FirebaseMessagingService;

@@ -1,4 +1,3 @@
-/// <reference types="node" />
 import * as admin from 'firebase-admin';
 import { FirebaseApp } from '@firebase/app-types';
 export declare class FirebaseDatabaseService implements admin.database.Database {
