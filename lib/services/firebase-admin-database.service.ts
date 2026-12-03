@@ -1,18 +1,16 @@
 import { Injectable } from '@nestjs/common';
 import { App } from 'firebase-admin/app';
-import { Database, getDatabase, Reference } from 'firebase-admin/database';
-import { FirebaseApp } from '@firebase/app-types';
+import { getDatabase, Reference } from 'firebase-admin/database';
 
 @Injectable()
-export class FirebaseDatabaseService implements Database {
-  app: FirebaseApp;
-  constructor(public readonly _app: App) {}
+export class FirebaseDatabaseService {
+  constructor(public readonly app: App) {}
 
   get database() {
-    if (!this._app) {
+    if (!this.app) {
       throw new Error('Firebase instance is undefined.');
     }
-    return getDatabase(this._app);
+    return getDatabase(this.app);
   }
 
   goOffline(): void {

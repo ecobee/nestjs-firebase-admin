@@ -2,6 +2,7 @@ import type { App } from 'firebase-admin/app';
 import type { ActionCodeSettings, Auth, AuthProviderConfig, AuthProviderConfigFilter, CreateRequest, DecodedIdToken, DeleteUsersResult, GetUsersResult, ListProviderConfigResults, ListUsersResult, SessionCookieOptions, TenantManager, UpdateAuthProviderRequest, UpdateRequest, UserIdentifier, UserImportOptions, UserImportRecord, UserImportResult, UserRecord } from 'firebase-admin/auth';
 export declare class FirebaseAuthenticationService {
     readonly app: App;
+    private _auth?;
     constructor(app: App);
     get auth(): Auth;
     tenantManager(): TenantManager;

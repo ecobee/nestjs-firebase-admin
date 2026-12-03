@@ -13,14 +13,14 @@ exports.FirebaseDatabaseService = void 0;
 const common_1 = require("@nestjs/common");
 const database_1 = require("firebase-admin/database");
 let FirebaseDatabaseService = class FirebaseDatabaseService {
-    constructor(_app) {
-        this._app = _app;
+    constructor(app) {
+        this.app = app;
     }
     get database() {
-        if (!this._app) {
+        if (!this.app) {
             throw new Error('Firebase instance is undefined.');
         }
-        return (0, database_1.getDatabase)(this._app);
+        return (0, database_1.getDatabase)(this.app);
     }
     goOffline() {
         return this.database.goOffline();

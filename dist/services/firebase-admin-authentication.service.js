@@ -19,8 +19,11 @@ let FirebaseAuthenticationService = class FirebaseAuthenticationService {
         if (!this.app) {
             throw new Error('Firebase instance is undefined.');
         }
-        const { getAuth } = require('firebase-admin/auth');
-        return getAuth(this.app);
+        if (!this._auth) {
+            const { getAuth } = require('firebase-admin/auth');
+            this._auth = getAuth(this.app);
+        }
+        return this._auth;
     }
     tenantManager() {
         return this.auth.tenantManager();

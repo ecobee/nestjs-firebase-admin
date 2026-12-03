@@ -1,11 +1,9 @@
 import { App } from 'firebase-admin/app';
-import { Database, Reference } from 'firebase-admin/database';
-import { FirebaseApp } from '@firebase/app-types';
-export declare class FirebaseDatabaseService implements Database {
-    readonly _app: App;
-    app: FirebaseApp;
-    constructor(_app: App);
-    get database(): Database;
+import { Reference } from 'firebase-admin/database';
+export declare class FirebaseDatabaseService {
+    readonly app: App;
+    constructor(app: App);
+    get database(): import("firebase-admin/database").Database;
     goOffline(): void;
     goOnline(): void;
     ref(path?: string | Reference): Reference;
