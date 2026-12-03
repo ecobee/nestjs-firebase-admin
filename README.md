@@ -79,7 +79,7 @@ Upgrade firebase-admin to 13.2.0
 - Upgrade `firebase-admin` to `^14.5.1` and migrate internal services to modular `firebase-admin/*` imports
 - Require Node.js `>=22.23.4`
 - Move `@nestjs/common` and `@nestjs/core` to `peerDependencies` only (expanded to support NestJS 8–11)
-- Upgrade `@google-cloud/storage` to `^8.1.0` and modernize dev tooling (TypeScript 5.9, Jest 30, Husky 9)
+- Upgrade `@google-cloud/storage` to `^8.1.0` and modernize dev tooling (TypeScript 5.9, Jest 30)
 
 ## Publishing to NPM
 
