@@ -79,7 +79,7 @@ Upgrade firebase-admin to 13.2.0
 - Upgrade `firebase-admin` to `^13.10.0` and `@google-cloud/storage` to `^7.19.0` (non-breaking; retains legacy `admin.*` namespace)
 - Require Node.js `>=22.23.4`
 - Move `@nestjs/common` and `@nestjs/core` to `peerDependencies` only (expanded to support NestJS 8–11)
-- Modernize dev tooling (TypeScript 5.9, Jest 30, Husky 9)
+- Modernize dev tooling (TypeScript 5.9, Jest 30)
 
 ## Publishing to NPM
 
