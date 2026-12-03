@@ -11,7 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FirebaseStorageService = void 0;
 const common_1 = require("@nestjs/common");
-const admin = require("firebase-admin");
+const storage_1 = require("firebase-admin/storage");
 let FirebaseStorageService = class FirebaseStorageService {
     constructor(app) {
         this.app = app;
@@ -20,14 +20,14 @@ let FirebaseStorageService = class FirebaseStorageService {
         if (!this.app) {
             throw new Error('Firebase instance is undefined.');
         }
-        return admin.storage(this.app);
+        return (0, storage_1.getStorage)(this.app);
     }
     bucket(name) {
         return this.storage.bucket(name);
     }
 };
-FirebaseStorageService = __decorate([
-    common_1.Injectable(),
+exports.FirebaseStorageService = FirebaseStorageService;
+exports.FirebaseStorageService = FirebaseStorageService = __decorate([
+    (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [Object])
 ], FirebaseStorageService);
-exports.FirebaseStorageService = FirebaseStorageService;

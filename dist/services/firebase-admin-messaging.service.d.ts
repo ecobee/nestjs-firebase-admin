@@ -1,16 +1,26 @@
-import * as admin from 'firebase-admin';
-import { BatchResponse } from 'firebase-admin/messaging';
+import { App } from 'firebase-admin/app';
+import { BatchResponse, Message, MessagingTopicManagementResponse, MulticastMessage, Notification } from 'firebase-admin/messaging';
+export interface MessagingPayload {
+    data?: {
+        [key: string]: string;
+    };
+    notification?: Notification;
+}
+export interface MessagingOptions {
+    priority?: string;
+    contentAvailable?: boolean;
+}
 export declare class FirebaseMessagingService {
-    readonly app: admin.app.App;
-    constructor(app: admin.app.App);
+    readonly app: App;
+    constructor(app: App);
     get messaging(): import("firebase-admin/messaging").Messaging;
-    send(message: admin.messaging.Message, dryRun?: boolean): Promise<string>;
-    sendAll(messages: admin.messaging.Message[], dryRun?: boolean): Promise<admin.messaging.BatchResponse>;
-    sendMulticast(message: admin.messaging.MulticastMessage, dryRun?: boolean): Promise<admin.messaging.BatchResponse>;
-    sendToDevice(registrationToken: string | string[], payload: admin.messaging.MessagingPayload, options?: admin.messaging.MessagingOptions): Promise<BatchResponse>;
-    sendToDeviceGroup(notificationKey: string, payload: admin.messaging.MessagingPayload, options?: admin.messaging.MessagingOptions): Promise<string>;
-    sendToTopic(topic: string, payload: admin.messaging.MessagingPayload, options?: admin.messaging.MessagingOptions): Promise<string>;
-    sendToCondition(condition: string, payload: admin.messaging.MessagingPayload, options?: admin.messaging.MessagingOptions): Promise<string>;
-    subscribeToTopic(registrationTokens: string | string[], topic: string): Promise<admin.messaging.MessagingTopicManagementResponse>;
-    unsubscribeFromTopic(registrationTokens: string | string[], topic: string): Promise<admin.messaging.MessagingTopicManagementResponse>;
+    send(message: Message, dryRun?: boolean): Promise<string>;
+    sendAll(messages: Message[], dryRun?: boolean): Promise<BatchResponse>;
+    sendMulticast(message: MulticastMessage, dryRun?: boolean): Promise<BatchResponse>;
+    sendToDevice(registrationToken: string | string[], payload: MessagingPayload, options?: MessagingOptions): Promise<BatchResponse>;
+    sendToDeviceGroup(notificationKey: string, payload: MessagingPayload, options?: MessagingOptions): Promise<string>;
+    sendToTopic(topic: string, payload: MessagingPayload, options?: MessagingOptions): Promise<string>;
+    sendToCondition(condition: string, payload: MessagingPayload, options?: MessagingOptions): Promise<string>;
+    subscribeToTopic(registrationTokens: string | string[], topic: string): Promise<MessagingTopicManagementResponse>;
+    unsubscribeFromTopic(registrationTokens: string | string[], topic: string): Promise<MessagingTopicManagementResponse>;
 }

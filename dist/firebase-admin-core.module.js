@@ -9,7 +9,7 @@ var FirebaseAdminCoreModule_1;
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FirebaseAdminCoreModule = void 0;
 const common_1 = require("@nestjs/common");
-const admin = require("firebase-admin");
+const app_1 = require("firebase-admin/app");
 const firebase_admin_constant_1 = require("./firebase-admin.constant");
 const services_1 = require("./services");
 const PROVIDERS = [
@@ -26,7 +26,8 @@ let FirebaseAdminCoreModule = FirebaseAdminCoreModule_1 = class FirebaseAdminCor
             provide: firebase_admin_constant_1.FIREBASE_ADMIN_MODULE_OPTIONS,
             useValue: options,
         };
-        const app = admin.apps.length === 0 ? admin.initializeApp(options) : admin.apps[0];
+        const apps = (0, app_1.getApps)();
+        const app = apps.length === 0 ? (0, app_1.initializeApp)(options) : apps[0];
         const providers = app === null ? [] : this.createProviders(app);
         return {
             module: FirebaseAdminCoreModule_1,
@@ -58,15 +59,16 @@ let FirebaseAdminCoreModule = FirebaseAdminCoreModule_1 = class FirebaseAdminCor
         return PROVIDERS.map((ProviderService) => ({
             provide: ProviderService,
             useFactory: (options) => {
-                const app = admin.apps.length === 0 ? admin.initializeApp(options) : admin.apps[0];
+                const apps = (0, app_1.getApps)();
+                const app = apps.length === 0 ? (0, app_1.initializeApp)(options) : apps[0];
                 return new ProviderService(app);
             },
             inject: [firebase_admin_constant_1.FIREBASE_ADMIN_MODULE_OPTIONS],
         }));
     }
 };
-FirebaseAdminCoreModule = FirebaseAdminCoreModule_1 = __decorate([
-    common_1.Global(),
-    common_1.Module({})
-], FirebaseAdminCoreModule);
 exports.FirebaseAdminCoreModule = FirebaseAdminCoreModule;
+exports.FirebaseAdminCoreModule = FirebaseAdminCoreModule = FirebaseAdminCoreModule_1 = __decorate([
+    (0, common_1.Global)(),
+    (0, common_1.Module)({})
+], FirebaseAdminCoreModule);

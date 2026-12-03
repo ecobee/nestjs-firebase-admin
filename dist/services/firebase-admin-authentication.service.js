@@ -11,7 +11,6 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FirebaseAuthenticationService = void 0;
 const common_1 = require("@nestjs/common");
-const admin = require("firebase-admin");
 let FirebaseAuthenticationService = class FirebaseAuthenticationService {
     constructor(app) {
         this.app = app;
@@ -20,7 +19,11 @@ let FirebaseAuthenticationService = class FirebaseAuthenticationService {
         if (!this.app) {
             throw new Error('Firebase instance is undefined.');
         }
-        return admin.auth(this.app);
+        if (!this._auth) {
+            const { getAuth } = require('firebase-admin/auth');
+            this._auth = getAuth(this.app);
+        }
+        return this._auth;
     }
     tenantManager() {
         return this.auth.tenantManager();
@@ -101,8 +104,8 @@ let FirebaseAuthenticationService = class FirebaseAuthenticationService {
         return this.auth.createProviderConfig(config);
     }
 };
-FirebaseAuthenticationService = __decorate([
-    common_1.Injectable(),
+exports.FirebaseAuthenticationService = FirebaseAuthenticationService;
+exports.FirebaseAuthenticationService = FirebaseAuthenticationService = __decorate([
+    (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [Object])
 ], FirebaseAuthenticationService);
-exports.FirebaseAuthenticationService = FirebaseAuthenticationService;

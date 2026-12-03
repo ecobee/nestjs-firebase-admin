@@ -1,21 +1,22 @@
-import * as admin from 'firebase-admin';
-export declare class FirebaseFirestoreService implements FirebaseFirestore.Firestore {
-    readonly app: admin.app.App;
-    constructor(app: admin.app.App);
+import { App } from 'firebase-admin/app';
+import { BulkWriter, BulkWriterOptions, BundleBuilder, CollectionGroup, CollectionReference, DocumentReference, DocumentSnapshot, Firestore, ReadOptions, Settings, Transaction, WriteBatch } from 'firebase-admin/firestore';
+export declare class FirebaseFirestoreService {
+    readonly app: App;
+    constructor(app: App);
     get databaseId(): string;
-    get firestore(): admin.firestore.Firestore;
-    settings(settings: FirebaseFirestore.Settings): void;
-    collection(collectionPath: string): FirebaseFirestore.CollectionReference;
-    doc(documentPath: string): FirebaseFirestore.DocumentReference;
-    collectionGroup(collectionId: string): FirebaseFirestore.CollectionGroup;
-    getAll(...documentRefsOrReadOptions: (FirebaseFirestore.DocumentReference | FirebaseFirestore.ReadOptions)[]): Promise<FirebaseFirestore.DocumentSnapshot[]>;
+    get firestore(): Firestore;
+    settings(settings: Settings): void;
+    collection(collectionPath: string): CollectionReference;
+    doc(documentPath: string): DocumentReference;
+    collectionGroup(collectionId: string): CollectionGroup;
+    getAll(...documentRefsOrReadOptions: (DocumentReference | ReadOptions)[]): Promise<DocumentSnapshot[]>;
     terminate(): Promise<void>;
-    listCollections(): Promise<FirebaseFirestore.CollectionReference[]>;
-    runTransaction<T>(updateFunction: (transaction: FirebaseFirestore.Transaction) => Promise<T>, transactionOptions?: {
+    listCollections(): Promise<CollectionReference[]>;
+    runTransaction<T>(updateFunction: (transaction: Transaction) => Promise<T>, transactionOptions?: {
         maxAttempts?: number;
     }): Promise<T>;
-    batch(): FirebaseFirestore.WriteBatch;
-    bulkWriter(options?: FirebaseFirestore.BulkWriterOptions): FirebaseFirestore.BulkWriter;
-    bundle(bundleId?: string): FirebaseFirestore.BundleBuilder;
-    recursiveDelete(ref: FirebaseFirestore.CollectionReference<unknown> | FirebaseFirestore.DocumentReference<unknown>, bulkWriter?: FirebaseFirestore.BulkWriter): Promise<void>;
+    batch(): WriteBatch;
+    bulkWriter(options?: BulkWriterOptions): BulkWriter;
+    bundle(bundleId?: string): BundleBuilder;
+    recursiveDelete(ref: CollectionReference<unknown> | DocumentReference<unknown>, bulkWriter?: BulkWriter): Promise<void>;
 }

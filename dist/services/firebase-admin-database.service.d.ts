@@ -1,15 +1,13 @@
-/// <reference types="node" />
-import * as admin from 'firebase-admin';
-import { FirebaseApp } from '@firebase/app-types';
-export declare class FirebaseDatabaseService implements admin.database.Database {
-    readonly _app: admin.app.App;
-    app: FirebaseApp;
-    constructor(_app: admin.app.App);
-    get database(): import("firebase-admin/lib/database/database").Database;
+import { App } from 'firebase-admin/app';
+import { Reference } from 'firebase-admin/database';
+export declare class FirebaseDatabaseService {
+    readonly app: App;
+    constructor(app: App);
+    get database(): import("firebase-admin/database").Database;
     goOffline(): void;
     goOnline(): void;
-    ref(path?: string | admin.database.Reference): admin.database.Reference;
-    refFromURL(url: string): admin.database.Reference;
+    ref(path?: string | Reference): Reference;
+    refFromURL(url: string): Reference;
     getRules(): Promise<string>;
     getRulesJSON(): Promise<object>;
     setRules(source: string | object | Buffer): Promise<void>;
