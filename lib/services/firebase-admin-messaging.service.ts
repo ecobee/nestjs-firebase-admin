@@ -1,14 +1,25 @@
 import { Injectable } from '@nestjs/common';
-import * as admin from 'firebase-admin';
-
+import { App } from 'firebase-admin/app';
 import {
-  MulticastMessage,
-  Message,
-  BatchResponse,
-  MessagingOptions,
   AndroidConfig,
   ApnsConfig,
+  BatchResponse,
+  getMessaging,
+  Message,
+  MessagingTopicManagementResponse,
+  MulticastMessage,
+  Notification,
 } from 'firebase-admin/messaging';
+
+export interface MessagingPayload {
+  data?: { [key: string]: string };
+  notification?: Notification;
+}
+
+export interface MessagingOptions {
+  priority?: string;
+  contentAvailable?: boolean;
+}
 
 function convertOptionsToAndroid(options?: MessagingOptions): AndroidConfig {
   switch (options?.priority) {
@@ -35,36 +46,31 @@ function convertOptionsToApns(options?: MessagingOptions): ApnsConfig {
 
 @Injectable()
 export class FirebaseMessagingService {
-  constructor(public readonly app: admin.app.App) {}
+  constructor(public readonly app: App) {}
 
   get messaging() {
     if (!this.app) {
       throw new Error('Firebase instance is undefined.');
     }
-    return admin.messaging(this.app);
+    return getMessaging(this.app);
   }
 
-  send(message: admin.messaging.Message, dryRun?: boolean): Promise<string> {
+  send(message: Message, dryRun?: boolean): Promise<string> {
     return this.messaging.send(message, dryRun);
   }
-  sendAll(messages: admin.messaging.Message[], dryRun?: boolean): Promise<admin.messaging.BatchResponse> {
+  sendAll(messages: Message[], dryRun?: boolean): Promise<BatchResponse> {
     return this.messaging.sendEach(messages, dryRun);
   }
-  sendMulticast(message: admin.messaging.MulticastMessage, dryRun?: boolean): Promise<admin.messaging.BatchResponse> {
+  sendMulticast(message: MulticastMessage, dryRun?: boolean): Promise<BatchResponse> {
     return this.messaging.sendEachForMulticast(message, dryRun);
   }
 
   sendToDevice(
     registrationToken: string | string[],
-    payload: admin.messaging.MessagingPayload,
-    options?: admin.messaging.MessagingOptions,
+    payload: MessagingPayload,
+    options?: MessagingOptions,
   ): Promise<BatchResponse> {
-    let tokens = [];
-    if (typeof tokens == 'string') {
-      tokens = [registrationToken];
-    } else {
-      tokens = [...registrationToken];
-    }
+    const tokens = typeof registrationToken === 'string' ? [registrationToken] : [...registrationToken];
 
     const message: MulticastMessage = {
       tokens,
@@ -73,13 +79,9 @@ export class FirebaseMessagingService {
       apns: convertOptionsToApns(options),
     };
 
-    return admin.messaging().sendEachForMulticast(message);
+    return this.messaging.sendEachForMulticast(message);
   }
-  sendToDeviceGroup(
-    notificationKey: string,
-    payload: admin.messaging.MessagingPayload,
-    options?: admin.messaging.MessagingOptions,
-  ): Promise<string> {
+  sendToDeviceGroup(notificationKey: string, payload: MessagingPayload, options?: MessagingOptions): Promise<string> {
     const message: Message = {
       token: notificationKey,
       notification: payload.notification,
@@ -87,13 +89,9 @@ export class FirebaseMessagingService {
       apns: convertOptionsToApns(options),
     };
 
-    return admin.messaging().send(message);
+    return this.messaging.send(message);
   }
-  sendToTopic(
-    topic: string,
-    payload: admin.messaging.MessagingPayload,
-    options?: admin.messaging.MessagingOptions,
-  ): Promise<string> {
+  sendToTopic(topic: string, payload: MessagingPayload, options?: MessagingOptions): Promise<string> {
     const message: Message = {
       topic,
       notification: payload.notification,
@@ -104,11 +102,7 @@ export class FirebaseMessagingService {
 
     return this.messaging.send(message);
   }
-  sendToCondition(
-    condition: string,
-    payload: admin.messaging.MessagingPayload,
-    options?: admin.messaging.MessagingOptions,
-  ): Promise<string> {
+  sendToCondition(condition: string, payload: MessagingPayload, options?: MessagingOptions): Promise<string> {
     const message: Message = {
       condition,
       notification: payload.notification,
@@ -120,16 +114,13 @@ export class FirebaseMessagingService {
     return this.messaging.send(message);
   }
 
-  subscribeToTopic(
-    registrationTokens: string | string[],
-    topic: string,
-  ): Promise<admin.messaging.MessagingTopicManagementResponse> {
+  subscribeToTopic(registrationTokens: string | string[], topic: string): Promise<MessagingTopicManagementResponse> {
     return this.messaging.subscribeToTopic(registrationTokens, topic);
   }
   unsubscribeFromTopic(
     registrationTokens: string | string[],
     topic: string,
-  ): Promise<admin.messaging.MessagingTopicManagementResponse> {
+  ): Promise<MessagingTopicManagementResponse> {
     return this.messaging.unsubscribeFromTopic(registrationTokens, topic);
   }
 }

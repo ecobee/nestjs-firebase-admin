@@ -1,17 +1,18 @@
 import { Injectable } from '@nestjs/common';
-import * as admin from 'firebase-admin';
+import { App } from 'firebase-admin/app';
+import { Database, getDatabase, Reference } from 'firebase-admin/database';
 import { FirebaseApp } from '@firebase/app-types';
 
 @Injectable()
-export class FirebaseDatabaseService implements admin.database.Database {
+export class FirebaseDatabaseService implements Database {
   app: FirebaseApp;
-  constructor(public readonly _app: admin.app.App) {}
+  constructor(public readonly _app: App) {}
 
   get database() {
     if (!this._app) {
       throw new Error('Firebase instance is undefined.');
     }
-    return admin.database(this.app);
+    return getDatabase(this._app);
   }
 
   goOffline(): void {
@@ -20,10 +21,10 @@ export class FirebaseDatabaseService implements admin.database.Database {
   goOnline(): void {
     return this.database.goOnline();
   }
-  ref(path?: string | admin.database.Reference): admin.database.Reference {
+  ref(path?: string | Reference): Reference {
     return this.database.ref(path);
   }
-  refFromURL(url: string): admin.database.Reference {
+  refFromURL(url: string): Reference {
     return this.database.refFromURL(url);
   }
   getRules(): Promise<string> {

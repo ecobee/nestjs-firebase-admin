@@ -1,8 +1,8 @@
-import * as admin from 'firebase-admin';
+import { App } from 'firebase-admin/app';
 import { Bucket } from '@google-cloud/storage';
 export declare class FirebaseStorageService {
-    readonly app: admin.app.App;
-    constructor(app: admin.app.App);
-    get storage(): import("firebase-admin/lib/storage/storage").Storage;
+    readonly app: App;
+    constructor(app: App);
+    get storage(): import("firebase-admin/storage").Storage;
     bucket(name?: string): Bucket;
 }

@@ -8,26 +8,26 @@ Unlike the original module, this module uses `npm` in place of `yarn`.
 
 ## Requirements
 
-Requires node ^18.12.x, npm ^8.19.x.
+Requires Node.js >=22.23.4 (tested on Node 22 & 24).
 
 ## Installation
 
 ```bash
-$ npm i ecobee/nestjs-firebase-admin
+$ npm i @ecobee/nestjs-firebase-admin
 ```
 
 ### Import module
 
 ```typescript
 import { Module } from '@nestjs/common';
-import { FirebaseAdminModule } from '@aginix/nestjs-firebase-admin';
-import * as admin from 'firebase-admin';
+import { FirebaseAdminModule } from '@ecobee/nestjs-firebase-admin';
+import { applicationDefault } from 'firebase-admin/app';
 
 @Module({
   imports: [
     FirebaseAdminModule.forRootAsync({
       useFactory: () => ({
-        credential: admin.credential.applicationDefault(),
+        credential: applicationDefault(),
       }),
     }),
   ],
@@ -41,7 +41,7 @@ export class AppModule {}
 
 ```typescript
 import { Injectable } from '@nestjs/common';
-import { FirebaseAuthenticationService } from '@aginix/nestjs-firebase-admin';
+import { FirebaseAuthenticationService } from '@ecobee/nestjs-firebase-admin';
 
 @Injectable()
 export class AppService {
@@ -73,6 +73,13 @@ Initial ecobee release
 ### 3.02
 
 Upgrade firebase-admin to 13.2.0
+
+### 4.0.0
+
+- Upgrade `firebase-admin` to `^14.5.1` and migrate internal services to modular `firebase-admin/*` imports
+- Require Node.js `>=22.23.4`
+- Move `@nestjs/common` and `@nestjs/core` to `peerDependencies` only (expanded to support NestJS 8–11)
+- Upgrade `@google-cloud/storage` to `^8.1.0` and modernize dev tooling (TypeScript 5.9, Jest 30, Husky 9)
 
 ## Publishing to NPM
 

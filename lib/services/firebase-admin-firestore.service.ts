@@ -1,40 +1,53 @@
 import { Injectable } from '@nestjs/common';
-import * as admin from 'firebase-admin';
+import { App } from 'firebase-admin/app';
+import {
+  BulkWriter,
+  BulkWriterOptions,
+  BundleBuilder,
+  CollectionGroup,
+  CollectionReference,
+  DocumentReference,
+  DocumentSnapshot,
+  Firestore,
+  getFirestore,
+  ReadOptions,
+  Settings,
+  Transaction,
+  WriteBatch,
+} from 'firebase-admin/firestore';
 
 @Injectable()
-export class FirebaseFirestoreService implements FirebaseFirestore.Firestore {
-  constructor(public readonly app: admin.app.App) {}
+export class FirebaseFirestoreService {
+  constructor(public readonly app: App) {}
 
   get databaseId(): string {
-    return this.app.database.toString();
+    return this.firestore.databaseId;
   }
 
-  get firestore() {
+  get firestore(): Firestore {
     if (!this.app) {
       throw new Error('Firebase instance is undefined.');
     }
-    return admin.firestore(this.app);
+    return getFirestore(this.app);
   }
 
-  settings(settings: FirebaseFirestore.Settings): void {
+  settings(settings: Settings): void {
     return this.firestore.settings(settings);
   }
 
-  collection(collectionPath: string): FirebaseFirestore.CollectionReference {
+  collection(collectionPath: string): CollectionReference {
     return this.firestore.collection(collectionPath);
   }
 
-  doc(documentPath: string): FirebaseFirestore.DocumentReference {
+  doc(documentPath: string): DocumentReference {
     return this.firestore.doc(documentPath);
   }
 
-  collectionGroup(collectionId: string): FirebaseFirestore.CollectionGroup {
+  collectionGroup(collectionId: string): CollectionGroup {
     return this.firestore.collectionGroup(collectionId);
   }
 
-  getAll(
-    ...documentRefsOrReadOptions: (FirebaseFirestore.DocumentReference | FirebaseFirestore.ReadOptions)[]
-  ): Promise<FirebaseFirestore.DocumentSnapshot[]> {
+  getAll(...documentRefsOrReadOptions: (DocumentReference | ReadOptions)[]): Promise<DocumentSnapshot[]> {
     return this.firestore.getAll(...documentRefsOrReadOptions);
   }
 
@@ -42,32 +55,32 @@ export class FirebaseFirestoreService implements FirebaseFirestore.Firestore {
     return this.firestore.terminate();
   }
 
-  listCollections(): Promise<FirebaseFirestore.CollectionReference[]> {
+  listCollections(): Promise<CollectionReference[]> {
     return this.firestore.listCollections();
   }
 
   runTransaction<T>(
-    updateFunction: (transaction: FirebaseFirestore.Transaction) => Promise<T>,
+    updateFunction: (transaction: Transaction) => Promise<T>,
     transactionOptions?: { maxAttempts?: number },
   ): Promise<T> {
     return this.firestore.runTransaction(updateFunction, transactionOptions);
   }
 
-  batch(): FirebaseFirestore.WriteBatch {
+  batch(): WriteBatch {
     return this.firestore.batch();
   }
 
-  bulkWriter(options?: FirebaseFirestore.BulkWriterOptions): FirebaseFirestore.BulkWriter {
+  bulkWriter(options?: BulkWriterOptions): BulkWriter {
     return this.firestore.bulkWriter(options);
   }
 
-  bundle(bundleId?: string): FirebaseFirestore.BundleBuilder {
+  bundle(bundleId?: string): BundleBuilder {
     return this.firestore.bundle(bundleId);
   }
 
   recursiveDelete(
-    ref: FirebaseFirestore.CollectionReference<unknown> | FirebaseFirestore.DocumentReference<unknown>,
-    bulkWriter?: FirebaseFirestore.BulkWriter,
+    ref: CollectionReference<unknown> | DocumentReference<unknown>,
+    bulkWriter?: BulkWriter,
   ): Promise<void> {
     return this.firestore.recursiveDelete(ref, bulkWriter);
   }

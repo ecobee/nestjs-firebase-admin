@@ -11,7 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FirebaseMessagingService = void 0;
 const common_1 = require("@nestjs/common");
-const admin = require("firebase-admin");
+const messaging_1 = require("firebase-admin/messaging");
 function convertOptionsToAndroid(options) {
     switch (options === null || options === void 0 ? void 0 : options.priority) {
         case 'high':
@@ -41,7 +41,7 @@ let FirebaseMessagingService = class FirebaseMessagingService {
         if (!this.app) {
             throw new Error('Firebase instance is undefined.');
         }
-        return admin.messaging(this.app);
+        return (0, messaging_1.getMessaging)(this.app);
     }
     send(message, dryRun) {
         return this.messaging.send(message, dryRun);
@@ -53,20 +53,14 @@ let FirebaseMessagingService = class FirebaseMessagingService {
         return this.messaging.sendEachForMulticast(message, dryRun);
     }
     sendToDevice(registrationToken, payload, options) {
-        let tokens = [];
-        if (typeof tokens == 'string') {
-            tokens = [registrationToken];
-        }
-        else {
-            tokens = [...registrationToken];
-        }
+        const tokens = typeof registrationToken === 'string' ? [registrationToken] : [...registrationToken];
         const message = {
             tokens,
             notification: payload.notification,
             android: convertOptionsToAndroid(options),
             apns: convertOptionsToApns(options),
         };
-        return admin.messaging().sendEachForMulticast(message);
+        return this.messaging.sendEachForMulticast(message);
     }
     sendToDeviceGroup(notificationKey, payload, options) {
         const message = {
@@ -75,7 +69,7 @@ let FirebaseMessagingService = class FirebaseMessagingService {
             android: convertOptionsToAndroid(options),
             apns: convertOptionsToApns(options),
         };
-        return admin.messaging().send(message);
+        return this.messaging.send(message);
     }
     sendToTopic(topic, payload, options) {
         const message = {
@@ -104,8 +98,8 @@ let FirebaseMessagingService = class FirebaseMessagingService {
         return this.messaging.unsubscribeFromTopic(registrationTokens, topic);
     }
 };
-FirebaseMessagingService = __decorate([
-    common_1.Injectable(),
+exports.FirebaseMessagingService = FirebaseMessagingService;
+exports.FirebaseMessagingService = FirebaseMessagingService = __decorate([
+    (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [Object])
 ], FirebaseMessagingService);
-exports.FirebaseMessagingService = FirebaseMessagingService;

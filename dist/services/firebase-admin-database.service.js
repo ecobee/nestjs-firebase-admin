@@ -11,7 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FirebaseDatabaseService = void 0;
 const common_1 = require("@nestjs/common");
-const admin = require("firebase-admin");
+const database_1 = require("firebase-admin/database");
 let FirebaseDatabaseService = class FirebaseDatabaseService {
     constructor(_app) {
         this._app = _app;
@@ -20,7 +20,7 @@ let FirebaseDatabaseService = class FirebaseDatabaseService {
         if (!this._app) {
             throw new Error('Firebase instance is undefined.');
         }
-        return admin.database(this.app);
+        return (0, database_1.getDatabase)(this._app);
     }
     goOffline() {
         return this.database.goOffline();
@@ -47,8 +47,8 @@ let FirebaseDatabaseService = class FirebaseDatabaseService {
         this.database.useEmulator(host, port);
     }
 };
-FirebaseDatabaseService = __decorate([
-    common_1.Injectable(),
+exports.FirebaseDatabaseService = FirebaseDatabaseService;
+exports.FirebaseDatabaseService = FirebaseDatabaseService = __decorate([
+    (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [Object])
 ], FirebaseDatabaseService);
-exports.FirebaseDatabaseService = FirebaseDatabaseService;

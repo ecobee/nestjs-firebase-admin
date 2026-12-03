@@ -11,7 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FirebaseRemoteConfigService = void 0;
 const common_1 = require("@nestjs/common");
-const admin = require("firebase-admin");
+const remote_config_1 = require("firebase-admin/remote-config");
 let FirebaseRemoteConfigService = class FirebaseRemoteConfigService {
     constructor(app) {
         this.app = app;
@@ -20,7 +20,7 @@ let FirebaseRemoteConfigService = class FirebaseRemoteConfigService {
         if (!this.app) {
             throw new Error('Firebase instance is undefined.');
         }
-        return admin.remoteConfig(this.app);
+        return (0, remote_config_1.getRemoteConfig)(this.app);
     }
     getTemplate() {
         return this.remoteConfig.getTemplate();
@@ -44,8 +44,8 @@ let FirebaseRemoteConfigService = class FirebaseRemoteConfigService {
         return this.remoteConfig.listVersions(options);
     }
 };
-FirebaseRemoteConfigService = __decorate([
-    common_1.Injectable(),
+exports.FirebaseRemoteConfigService = FirebaseRemoteConfigService;
+exports.FirebaseRemoteConfigService = FirebaseRemoteConfigService = __decorate([
+    (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [Object])
 ], FirebaseRemoteConfigService);
-exports.FirebaseRemoteConfigService = FirebaseRemoteConfigService;

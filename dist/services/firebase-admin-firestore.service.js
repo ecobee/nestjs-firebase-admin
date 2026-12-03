@@ -11,19 +11,19 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FirebaseFirestoreService = void 0;
 const common_1 = require("@nestjs/common");
-const admin = require("firebase-admin");
+const firestore_1 = require("firebase-admin/firestore");
 let FirebaseFirestoreService = class FirebaseFirestoreService {
     constructor(app) {
         this.app = app;
     }
     get databaseId() {
-        return this.app.database.toString();
+        return this.firestore.databaseId;
     }
     get firestore() {
         if (!this.app) {
             throw new Error('Firebase instance is undefined.');
         }
-        return admin.firestore(this.app);
+        return (0, firestore_1.getFirestore)(this.app);
     }
     settings(settings) {
         return this.firestore.settings(settings);
@@ -62,8 +62,8 @@ let FirebaseFirestoreService = class FirebaseFirestoreService {
         return this.firestore.recursiveDelete(ref, bulkWriter);
     }
 };
-FirebaseFirestoreService = __decorate([
-    common_1.Injectable(),
+exports.FirebaseFirestoreService = FirebaseFirestoreService;
+exports.FirebaseFirestoreService = FirebaseFirestoreService = __decorate([
+    (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [Object])
 ], FirebaseFirestoreService);
-exports.FirebaseFirestoreService = FirebaseFirestoreService;

@@ -24,7 +24,7 @@ let FirebaseAdminModule = FirebaseAdminModule_1 = class FirebaseAdminModule {
         };
     }
 };
-FirebaseAdminModule = FirebaseAdminModule_1 = __decorate([
-    common_1.Module({})
-], FirebaseAdminModule);
 exports.FirebaseAdminModule = FirebaseAdminModule;
+exports.FirebaseAdminModule = FirebaseAdminModule = FirebaseAdminModule_1 = __decorate([
+    (0, common_1.Module)({})
+], FirebaseAdminModule);

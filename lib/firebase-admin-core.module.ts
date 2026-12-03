@@ -1,5 +1,5 @@
 import { Global, Module, DynamicModule, Provider } from '@nestjs/common';
-import * as admin from 'firebase-admin';
+import { App, getApps, initializeApp } from 'firebase-admin/app';
 
 import { FirebaseAdminModuleAsyncOptions, FirebaseAdminModuleOptions } from './firebase-admin.interface';
 
@@ -32,7 +32,8 @@ export class FirebaseAdminCoreModule {
       useValue: options,
     };
 
-    const app = admin.apps.length === 0 ? admin.initializeApp(options) : admin.apps[0];
+    const apps = getApps();
+    const app = apps.length === 0 ? initializeApp(options) : apps[0];
 
     const providers = app === null ? [] : this.createProviders(app);
 
@@ -43,7 +44,7 @@ export class FirebaseAdminCoreModule {
     };
   }
 
-  private static createProviders(app: admin.app.App): Provider<any>[] {
+  private static createProviders(app: App): Provider<any>[] {
     return PROVIDERS.map<Provider>((ProviderService) => ({
       provide: ProviderService,
       useFactory: () => new ProviderService(app),
@@ -72,7 +73,8 @@ export class FirebaseAdminCoreModule {
     return PROVIDERS.map<Provider>((ProviderService) => ({
       provide: ProviderService,
       useFactory: (options: FirebaseAdminModuleOptions) => {
-        const app = admin.apps.length === 0 ? admin.initializeApp(options) : admin.apps[0];
+        const apps = getApps();
+        const app = apps.length === 0 ? initializeApp(options) : apps[0];
         // @ts-ignore
         return new ProviderService(app);
       },
